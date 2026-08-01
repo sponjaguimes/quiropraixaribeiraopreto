@@ -1,26 +1,207 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-mono: ui-monospace, monospace;
+  --font-heading: var(--font-fraunces);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Marca — Quiropraxia Ribeirão Preto */
+  --color-cream: var(--cream);
+  --color-sage-50: var(--sage-50);
+  --color-sage-100: var(--sage-100);
+  --color-sage-200: var(--sage-200);
+  --color-sage-300: var(--sage-300);
+  --color-sage-400: var(--sage-400);
+  --color-sage-500: var(--sage-500);
+  --color-sage-600: var(--sage-600);
+  --color-sage-700: var(--sage-700);
+  --color-moss-600: var(--moss-600);
+  --color-moss-700: var(--moss-700);
+  --color-moss-800: var(--moss-800);
+  --color-moss-900: var(--moss-900);
+  --color-olive-400: var(--olive-400);
+  --color-beige-100: var(--beige-100);
+  --color-beige-200: var(--beige-200);
+  --color-gold-400: var(--gold-400);
+  --color-gold-500: var(--gold-500);
+  --color-warm-100: var(--warm-100);
+  --color-warm-200: var(--warm-200);
+  --color-warm-400: var(--warm-400);
+  --color-warm-600: var(--warm-600);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+:root {
+  /* Marca */
+  --cream: oklch(0.975 0.008 90);
+  --sage-50: oklch(0.96 0.014 140);
+  --sage-100: oklch(0.92 0.024 140);
+  --sage-200: oklch(0.85 0.035 140);
+  --sage-300: oklch(0.76 0.05 141);
+  --sage-400: oklch(0.66 0.06 142);
+  --sage-500: oklch(0.565 0.065 143);
+  --sage-600: oklch(0.47 0.06 144);
+  --sage-700: oklch(0.375 0.05 145);
+  --moss-600: oklch(0.42 0.055 148);
+  --moss-700: oklch(0.33 0.045 148);
+  --moss-800: oklch(0.255 0.035 148);
+  --moss-900: oklch(0.185 0.025 150);
+  --olive-400: oklch(0.7 0.06 118);
+  --beige-100: oklch(0.94 0.025 85);
+  --beige-200: oklch(0.89 0.035 80);
+  --gold-400: oklch(0.78 0.09 80);
+  --gold-500: oklch(0.68 0.1 75);
+  --warm-100: oklch(0.965 0.006 75);
+  --warm-200: oklch(0.91 0.008 70);
+  --warm-400: oklch(0.72 0.012 65);
+  --warm-600: oklch(0.5 0.014 60);
+
+  --background: var(--cream);
+  --foreground: var(--moss-900);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--moss-900);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--moss-900);
+  --primary: var(--sage-600);
+  --primary-foreground: oklch(0.99 0.006 100);
+  --secondary: var(--beige-100);
+  --secondary-foreground: var(--moss-800);
+  --muted: var(--warm-100);
+  --muted-foreground: var(--warm-600);
+  --accent: var(--sage-100);
+  --accent-foreground: var(--moss-800);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: var(--warm-200);
+  --input: var(--warm-200);
+  --ring: var(--sage-400);
+  --chart-1: var(--sage-500);
+  --chart-2: var(--olive-400);
+  --chart-3: var(--gold-500);
+  --chart-4: var(--moss-600);
+  --chart-5: var(--warm-400);
+  --radius: 0.9rem;
+  --sidebar: var(--cream);
+  --sidebar-foreground: var(--moss-900);
+  --sidebar-primary: var(--sage-600);
+  --sidebar-primary-foreground: oklch(0.99 0.006 100);
+  --sidebar-accent: var(--sage-100);
+  --sidebar-accent-foreground: var(--moss-800);
+  --sidebar-border: var(--warm-200);
+  --sidebar-ring: var(--sage-400);
+}
+
+.dark {
+  --background: var(--moss-900);
+  --foreground: var(--cream);
+  --card: var(--moss-800);
+  --card-foreground: var(--cream);
+  --popover: var(--moss-800);
+  --popover-foreground: var(--cream);
+  --primary: var(--sage-400);
+  --primary-foreground: var(--moss-900);
+  --secondary: var(--moss-700);
+  --secondary-foreground: var(--cream);
+  --muted: var(--moss-700);
+  --muted-foreground: var(--sage-200);
+  --accent: var(--moss-600);
+  --accent-foreground: var(--cream);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: var(--sage-400);
+  --chart-1: var(--sage-400);
+  --chart-2: var(--olive-400);
+  --chart-3: var(--gold-400);
+  --chart-4: var(--sage-300);
+  --chart-5: var(--warm-400);
+  --sidebar: var(--moss-900);
+  --sidebar-foreground: var(--cream);
+  --sidebar-primary: var(--sage-400);
+  --sidebar-primary-foreground: var(--moss-900);
+  --sidebar-accent: var(--moss-600);
+  --sidebar-accent-foreground: var(--cream);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: var(--sage-400);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans scroll-smooth;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .container-premium {
+    @apply mx-auto w-full max-w-[1280px] px-6 md:px-10 lg:px-14;
+  }
+  .section-y {
+    @apply py-20 md:py-28 lg:py-32;
+  }
 }
